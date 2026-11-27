@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="morandi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#a8b8d0">
+<title>˽  Private Chat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="css/style.css?v=20261026a">
+</head>
+<body>
+
+<!-- ============  ============ -->
+<div class="bg-layer">
+  <div class="bg-blob blob-1"></div>
+  <div class="bg-blob blob-2"></div>
+  <div class="bg-blob blob-3"></div>
+</div>
+
+<!-- ============ Ӧ ============ -->
+<div id="app" class="app">
+  <!--  -->
+  <aside class="sidebar glass-panel">
+    <div class="sidebar-header">
+      <button class="icon-btn" id="btn-pm-home" title=""><i class="fas fa-chevron-left"></i></button>
+      <div class="user-chip">
+        <img class="user-avatar" id="current-avatar" src="" alt="">
+        <span class="user-name" id="current-nickname"></span>
+      </div>
+      <button class="icon-btn" id="btn-settings" title=""><i class="fas fa-cog"></i></button>
+    </div>
+
+    <div class="search-box">
+      <i class="fas fa-search"></i>
+      <input type="text" id="session-search" placeholder="ϵ / Ϣ">
+    </div>
+
+    <div class="tab-bar">
+      <button class="tab-item active" data-tab="chats"><i class="fas fa-comment-dots"></i> Ự</button>
+      <button class="tab-item" data-tab="home"><i class="fas fa-house"></i> ҳ</button>
+      <button class="tab-item" data-tab="contacts"><i class="fas fa-address-book"></i> ϵ</button>
+      <button class="tab-item" data-tab="spaces"><i class="fas fa-compass"></i> ռ</button>
+    </div>
+
+    <div class="chats-seg" id="chats-seg">
+      <button class="chats-seg-item active" data-seg="msg">Ϣ</button>
+      <button class="chats-seg-item" data-seg="group">Ⱥ</button>
+      <button class="chats-seg-item" data-seg="moments">Ȧ</button>
+    </div>
+
+    <div class="session-list" id="session-list"></div>
+
+    <div class="sidebar-actions">
+      <button class="action-btn" id="btn-new-chat"><i class="fas fa-plus"></i> ˽</button>
+      <button class="action-btn" id="btn-new-group"><i class="fas fa-users"></i> Ⱥ</button>
+    </div>
+  </aside>
+
+  <!--  -->
+  <main class="chat-area glass-panel">
+    <div id="chat-empty" class="chat-empty">
+      <i class="fas fa-comments"></i>
+      <p>ѡһỰʼ</p>
+    </div>
+
+    <div id="chat-window" class="chat-window hidden">
+      <header class="chat-header">
+        <div class="chat-title">
+          <button class="icon-btn" id="btn-chat-back" title="ػỰб"><i class="fas fa-chevron-left"></i></button>
+          <img class="chat-avatar" id="chat-avatar" src="">
+          <div>
+            <div class="chat-name" id="chat-name"></div>
+            <div class="chat-status" id="chat-status"><span class="dot-online"></span>  <span id="chat-mode-tag" class="chat-mode-chip" data-mode-toggle title="л/ģʽ">??   л</span></div>
+          </div>
+        </div>
+        <div class="chat-actions">
+          <button class="icon-btn" id="btn-video" title="Ƶͨ"><i class="fas fa-video"></i></button>
+          <button class="icon-btn" id="btn-chat-exit" title="˳"><i class="fas fa-right-from-bracket"></i></button>
+          <button class="icon-btn" id="btn-chatfun" title="聊天玩法"><i class="fas fa-dice"></i></button>
+          <button class="icon-btn" id="btn-search-msg" title="Ϣ"><i class="fas fa-search"></i></button>
+          <button class="icon-btn" id="btn-chat-info" title="Ϣ"><i class="fas fa-info-circle"></i></button>
+        </div>
+      </header>
+
+      <div class="messages" id="messages"></div>
+
+      <div class="typing-indicator" id="typing-indicator">
+        <span></span><span></span><span></span>
+      </div>
+
+      <div class="input-area">
+        <div class="f8-pm-plusrow">
+          <button class="f8-pm-plus" id="btn-pm-plus" title="๦"><i class="fas fa-plus"></i></button>
+        </div>
+        <div class="f8-pm-toolpanel" id="f8-pm-toolpanel">
+          <div class="f8-pm-tcats">
+            <button type="button" class="f8-pm-tcat active" data-cat="common"></button>
+            <button type="button" class="f8-pm-tcat" data-cat="record">¼</button>
+            <button type="button" class="f8-pm-tcat" data-cat="interact"></button>
+            <button type="button" class="f8-pm-tcat" data-cat="fun"></button>
+            <button type="button" class="f8-pm-tcat" data-cat="tool"></button>
+          </div>
+          <div class="f8-pm-tgrid show" data-cat="common">
+            <button type="button" class="f8-pm-tbtn" data-pmbtn="emoji" title=""><i class="far fa-smile"></i><em></em></button>
+            <button type="button" class="f8-pm-tbtn" data-pmbtn="image" title="ͼƬ"><i class="far fa-image"></i><em>ͼƬ</em></button>
+            <button type="button" class="f8-pm-tbtn" data-pmbtn="voice" title=""><i class="fas fa-microphone"></i><em></em></button>
+            <button type="button" class="f8-pm-tbtn" data-pmbtn="redpacket" title=""><i class="fas fa-gift"></i><em></em></button>
+            <button type="button" class="f8-pm-tbtn" data-pmbtn="mealremind" title="吃饭提醒"><i class="fas fa-bowl-food"></i><em>吃饭提醒</em></button>
+          </div>
+          <div class="f8-pm-tgrid" data-cat="record">
+            <button type="button" class="f8-pm-tbtn" data-pmbtn="diary" title="ռ"><i class="fas fa-book"></i><em>ռ</em></button>
+            <button type="button" class="f8-pm-tbtn" data-pmbtn="letter" title="д"><i class="fas fa-envelope"></i><em>д</em></button>
+            <button type="button" class="f8-pm-tbtn" data-pmbtn="note" title=""><i class="fas fa-note-sticky"></i><em></em></button>
+            <button type="button" class="f8-pm-tbtn" data-pmbtn="memo" title="¼"><i class="fas fa-bell"></i><em></em></button>
+            <button type="button" class="f8-pm-tbtn" data-pmbtn="calendar" title=""><i class="fas fa-calendar-days"></i><em></em></button>
+            <button type="button" class="f8-pm-tbtn" data-pmbtn="mood" title=""><i class="fas fa-heart"></i><em></em></button>
+            <button type="button" class="f8-pm-tbtn" data-pmbtn="leavemsg" title="留言"><i class="fas fa-envelope-open-text"></i><em>留言</em></button>
+          </div>
+          <div class="f8-pm-tgrid" data-cat="interact">
+            <button type="button" class="f8-pm-tbtn" data-pmbtn="pat" title="һ"><i class="fas fa-hand-point-up"></i><em>һ</em></button>
+            <button type="button" class="f8-pm-tbtn" data-pmbtn="kaomoji" title=""><i class="fas fa-face-grin-wide"></i><em></em></button>
+            <button type="button" class="f8-pm-tbtn" data-pmbtn="ask" title=""><i class="fas fa-question-circle"></i><em></em></button>
+            <button type="button" class="f8-pm-tbtn" data-pmbtn="checkin" title=""><i class="fas fa-location-dot"></i><em></em></button>
+            <button type="button" class="f8-pm-tbtn" data-pmbtn="pomodoro" title="陪伴模式"><i class="fas fa-mug-hot"></i><em>陪伴模式</em></button>
+            <button type="button" class="f8-pm-tbtn" data-pmbtn="nickname" title="给TA换昵称"><i class="fas fa-signature"></i><em>给TA昵称</em></button>
+            <button type="button" class="f8-pm-tbtn" data-pmbtn="avatar" title="给TA换头像"><i class="fas fa-image-portrait"></i><em>给TA头像</em></button>
+            <button type="button" class="f8-pm-tbtn" data-pmbtn="qbank" title="我问TA答"><i class="fas fa-circle-question"></i><em>考考TA</em></button>
+            <button type="button" class="f8-pm-tbtn" data-pmbtn="accompany" title="陪伴"><i class="fas fa-hand-holding-heart"></i><em>陪伴</em></button>
+            <button type="button" class="f8-pm-tbtn" data-pmbtn="chgnick" title="换昵称"><i class="fas fa-pen-to-square"></i><em>换昵称</em></button>
+            <button type="button" class="f8-pm-tbtn" data-pmbtn="chgavatar" title="换头像"><i class="fas fa-images"></i><em>换头像</em></button>
+          </div>
+          <div class="f8-pm-tgrid" data-cat="fun">
+            <button type="button" class="f8-pm-tbtn" data-pmbtn="game" title="Ϸ"><i class="fas fa-gamepad"></i><em>Ϸ</em></button>
+            <button type="button" class="f8-pm-tbtn" data-pmbtn="listen" title="һ"><i class="fas fa-music"></i><em></em></button>
+            <button type="button" class="f8-pm-tbtn" data-pmbtn="watch" title="һӰ"><i class="fas fa-film"></i><em>Ӱ</em></button>
+            <button type="button" class="f8-pm-tbtn" data-pmbtn="read" title="һ"><i class="fas fa-book-open"></i><em></em></button>
+            <button type="button" class="f8-pm-tbtn" data-pmbtn="wheel" title="ת"><i class="fas fa-arrows-spin"></i><em>ת</em></button>
+            <button type="button" class="f8-pm-tbtn" data-pmbtn="draw" title=""><i class="fas fa-paintbrush"></i><em></em></button>
+            <button type="button" class="f8-pm-tbtn" data-pmbtn="fortune" title="ռ"><i class="fas fa-hat-wizard"></i><em>ռ</em></button>
+            <button type="button" class="f8-pm-tbtn" data-pmbtn="fish" title="С"><i class="fas fa-fish"></i><em></em></button>
+            <button type="button" class="f8-pm-tbtn" data-pmbtn="askbank" title="提问库"><i class="fas fa-clipboard-question"></i><em>提问库</em></button>
+          </div>
+          <div class="f8-pm-tgrid" data-cat="tool">
+            <button type="button" class="f8-pm-tbtn" data-pmbtn="file" title="ļ"><i class="fas fa-paperclip"></i><em>ļ</em></button>
+            <button type="button" class="f8-pm-tbtn" data-pmbtn="link" title=""><i class="fas fa-link"></i><em></em></button>
+            <button type="button" class="f8-pm-tbtn" data-pmbtn="decide" title=""><i class="fas fa-dice"></i><em></em></button>
+            <button type="button" class="f8-pm-tbtn" data-pmbtn="stats" title="ͳ"><i class="fas fa-chart-simple"></i><em>ͳ</em></button>
+            <button type="button" class="f8-pm-tbtn" data-pmbtn="expense" title=""><i class="fas fa-wallet"></i><em></em></button>
+            <button type="button" class="f8-pm-tbtn" data-pmbtn="piggy" title="Ǯ"><i class="fas fa-piggy-bank"></i><em>Ǯ</em></button>
+            <button type="button" class="f8-pm-tbtn" data-pmbtn="shop" title="̳"><i class="fas fa-store"></i><em>̳</em></button>
+            <button type="button" class="f8-pm-tbtn" data-pmbtn="kitchen" title=""><i class="fas fa-utensils"></i><em></em></button>
+            <button type="button" class="f8-pm-tbtn" data-pmbtn="inspiration" title=""><i class="fas fa-lightbulb"></i><em></em></button>
+            <button type="button" class="f8-pm-tbtn" data-pmbtn="screen" title=" TA Ļ"><i class="fas fa-mobile-screen-button"></i><em>Ļ</em></button>
+          </div>
+        </div>
+        <div class="input-toolbar">
+          <button class="tool-btn" id="btn-emoji" title=""><i class="far fa-smile"></i></button>
+          <button class="tool-btn" id="btn-pat" title="һ"><i class="fas fa-hand-point-up"></i></button>
+          <button class="tool-btn" id="btn-kaomoji" title=""><i class="fas fa-face-grin-wide"></i></button>
+          <button class="tool-btn" id="btn-image" title="ͼƬ"><i class="far fa-image"></i></button>
+          <button class="tool-btn" id="btn-file" title="ļ"><i class="fas fa-paperclip"></i></button>
+          <button class="tool-btn" id="btn-link" title="(/Bվ/С)"><i class="fas fa-link"></i></button>
+          <button class="tool-btn" id="btn-voice" title=""><i class="fas fa-microphone"></i></button>
+          <button class="tool-btn" id="btn-redpacket" title=""><i class="fas fa-gift"></i></button>
+          <button class="tool-btn" id="btn-ask" title=""><i class="fas fa-question-circle"></i></button>
+          <span class="tool-divider"></span>
+          <button class="tool-btn" id="btn-diary" title="ռ"><i class="fas fa-book"></i></button>
+          <button class="tool-btn" id="btn-letter" title="д"><i class="fas fa-envelope"></i></button>
+          <button class="tool-btn" id="btn-note" title=""><i class="fas fa-note-sticky"></i></button>
+          <button class="tool-btn" id="btn-pomodoro" title=""><i class="fas fa-stopwatch"></i></button>
+          <button class="tool-btn" id="btn-memo" title="¼"><i class="fas fa-bell"></i></button>
+          <button class="tool-btn" id="btn-game" title="Ϸ"><i class="fas fa-gamepad"></i></button>
+          <button class="tool-btn" id="btn-listen" title="һ"><i class="fas fa-music"></i></button>
+          <button class="tool-btn" id="btn-watch" title="һӰ"><i class="fas fa-film"></i></button>
+          <button class="tool-btn" id="btn-read" title="һ"><i class="fas fa-book-open"></i></button>
+          <span class="tool-divider"></span>
+          <button class="tool-btn" id="btn-decide" title=""><i class="fas fa-dice"></i></button>
+          <button class="tool-btn" id="btn-calendar" title=""><i class="fas fa-calendar-days"></i></button>
+          <button class="tool-btn" id="btn-mood" title=""><i class="fas fa-heart"></i></button>
+          <button class="tool-btn" id="btn-fortune" title="ռ"><i class="fas fa-hat-wizard"></i></button>
+          <button class="tool-btn" id="btn-fish" title="С"><i class="fas fa-fish"></i></button>
+          <button class="tool-btn" id="btn-checkin" title=""><i class="fas fa-location-dot"></i></button>
+          <button class="tool-btn" id="btn-stats" title="ͳ"><i class="fas fa-chart-simple"></i></button>
+          <button class="tool-btn" id="btn-expense" title=""><i class="fas fa-wallet"></i></button>
+          <button class="tool-btn" id="btn-piggy" title="Ǯ"><i class="fas fa-piggy-bank"></i></button>
+          <button class="tool-btn" id="btn-shop" title="̳"><i class="fas fa-store"></i></button>
+          <span class="tool-divider"></span>
+          <button class="tool-btn" id="btn-wheel" title="ת"><i class="fas fa-arrows-spin"></i></button>
+          <button class="tool-btn" id="btn-kitchen" title=""><i class="fas fa-utensils"></i></button>
+          <button class="tool-btn" id="btn-draw" title=""><i class="fas fa-paintbrush"></i></button>
+          <button class="tool-btn" id="btn-inspiration" title=""><i class="fas fa-lightbulb"></i></button>
+          <button class="tool-btn" id="btn-screen" title=" TA Ļ"><i class="fas fa-mobile-screen-button"></i></button>
+          <button class="tool-btn" id="btn-nickname" title="换昵称"><i class="fas fa-signature"></i></button>
+          <button class="tool-btn" id="btn-avatar" title="换头像"><i class="fas fa-image-portrait"></i></button>
+          <button class="tool-btn" id="btn-mealremind" title="吃饭提醒"><i class="fas fa-bowl-food"></i></button>
+          <button class="tool-btn" id="btn-qbank" title="提问库"><i class="fas fa-circle-question"></i></button>
+          <button class="tool-btn" id="btn-leavemsg" title="留言"><i class="fas fa-envelope-open-text"></i></button>
+          <button class="tool-btn" id="btn-accompany" title="陪伴"><i class="fas fa-hand-holding-heart"></i></button>
+          <button class="tool-btn" id="btn-chgnick" title="换昵称"><i class="fas fa-pen-to-square"></i></button>
+          <button class="tool-btn" id="btn-chgavatar" title="换头像"><i class="fas fa-images"></i></button>
+          <button class="tool-btn" id="btn-askbank" title="提问库"><i class="fas fa-clipboard-question"></i></button>
+        </div>
+        <div class="input-row">
+          <textarea id="message-input" rows="1" placeholder="Ϣ... (Enter  Shift+Enter )"></textarea>
+          <button class="send-btn" id="btn-send"><i class="fas fa-paper-plane"></i></button>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ============ ģ̬ ============ -->
+<div id="modal-root"></div>
+
+<!-- ============ ʾ ============ -->
+<div id="toast-container"></div>
+
+<script src="js/core.js?v=20261026a"></script>
+<script src="js/ui.js?v=20261026a"></script>
+<script src="js/messaging.js?v=20261026a"></script>
+<script src="js/features.js?v=20261026a"></script>
+<script src="js/extras.js?v=20261026a"></script>
+<script src="js/group.js?v=20261026a"></script>
+<script src="js/settings.js?v=20261026a"></script>
+<script src="js/features2.js?v=20261026a"></script>
+<script src="js/features3.js?v=20261026a"></script>
+<script src="js/features4.js?v=20261026a"></script>
+<script src="js/features5.js?v=20261026a"></script>
+<script src="js/features6.js?v=20261026a"></script>
+<script src="js/features7.js?v=20261026a"></script>
+<script src="js/features8.js?v=20261026a"></script>
+<script src="js/features9.js?v=20261026a"></script>
+<script src="js/features10.js?v=20261026a"></script>
+<script src="js/features11.js?v=20261026a"></script>
+<script src="js/features12.js?v=20261026a"></script>
+<script src="js/features13.js?v=20261026a"></script>
+<script src="js/features14.js?v=20261026a"></script>
+<script src="js/features15.js?v=20261026a"></script>
+<script src="js/app.js?v=20261026a"></script>
+</body>
+</html>
